@@ -1,4 +1,4 @@
-SELECT groups.name, subjects.name, grades.grade, grades.grade_date
+SELECT groups.name, subjects.name, students.name, grades.grade, grades.grade_date
 FROM grades
 INNER JOIN subjects ON subjects.id = grades.subject_id
 INNER JOIN students ON students.id = grades.student_id

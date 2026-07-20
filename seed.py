@@ -32,6 +32,12 @@ def seed_tables():
     with sqlite3.connect(DB_NAME) as conn_db:
         cursor = conn_db.cursor()
 
+        cursor.execute("DELETE FROM grades")
+        cursor.execute("DELETE FROM students")
+        cursor.execute("DELETE FROM subjects")
+        cursor.execute("DELETE FROM teachers")
+        cursor.execute("DELETE FROM groups")
+
         cursor.executemany(
             """INSERT INTO groups(name) VALUES (?)""",
             groups
